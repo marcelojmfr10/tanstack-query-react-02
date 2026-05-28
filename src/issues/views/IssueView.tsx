@@ -1,8 +1,8 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { IssueComment } from '../components/IssueComment';
-import { FiSkipBack } from 'react-icons/fi';
-import { useIssue } from '../hooks';
-import { LoadingSpinner } from '../../shared';
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { IssueComment } from "../components/IssueComment";
+import { FiSkipBack } from "react-icons/fi";
+import { useIssue } from "../hooks";
+import { LoadingSpinner } from "../../shared";
 
 export const IssueView = () => {
   const navigate = useNavigate();
@@ -12,11 +12,11 @@ export const IssueView = () => {
   const { issueQuery, commentsQuery } = useIssue(issueNumber);
 
   if (issueQuery.isLoading) {
-    return <div>Cargando issue</div>
+    return <div>Cargando issue</div>;
   }
 
   if (!issueQuery.data) {
-    return <Navigate to='/404' />
+    return <Navigate to="/404" />;
   }
 
   return (
@@ -34,14 +34,13 @@ export const IssueView = () => {
       {/* Primer comentario */}
       <IssueComment issue={issueQuery.data} />
 
-      {
-        commentsQuery.isLoading ? <LoadingSpinner /> : (commentsQuery.data?.map(comment =>
-        (
+      {commentsQuery.isLoading ? (
+        <LoadingSpinner />
+      ) : (
+        commentsQuery.data?.map((comment) => (
           <IssueComment key={comment.id} issue={comment} />
-        )
         ))
-      }
-
+      )}
     </div>
   );
 };

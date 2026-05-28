@@ -2,11 +2,14 @@ import { githubApi } from "../../api/github.api";
 import { sleep } from "../../helpers";
 import { GithubIssue } from "../interfaces";
 
+export const getIssueComments = async (
+  issueNumber: number,
+): Promise<GithubIssue[]> => {
+  await sleep(1500);
 
-export const getIssueComments = async (issueNumber: number): Promise<GithubIssue[]> => {
-    await sleep(1500);
+  const { data } = await githubApi.get<GithubIssue[]>(
+    `/issues/${issueNumber}/comments`,
+  );
 
-    const { data } = await githubApi.get<GithubIssue[]>(`/issues/${issueNumber}/comments`);
-
-    return data;
-}
+  return data;
+};

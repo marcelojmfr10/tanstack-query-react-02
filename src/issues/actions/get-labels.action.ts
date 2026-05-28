@@ -8,7 +8,7 @@ export const getLabels = async (): Promise<GithubLabel[]> => {
   // const resp = await fetch(`https://api.github.com/repos/facebook/react/labels`)
   // .then(resp => resp.json());
 
-  const { data } = await githubApi.get<GithubLabel[]>('/labels');
+  const { data } = await githubApi.get<GithubLabel[]>("/labels");
 
   return data;
-}
+};
